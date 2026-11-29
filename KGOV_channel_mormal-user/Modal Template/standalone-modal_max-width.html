@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<!-- saved from url=(0123)file:///Users/dollyd/Documents/KTB_Freelance/HTML/KGOV_channel_mormal-user/Modal%20Template/standalone-modal_max-width.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standalone Modal: max-width</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./standalone-modal_max-width_files/css2" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #F4F6F9;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .demo-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #F8FAFC;
+    }
+
+    .btn-open-modal {
+      padding: 12px 24px;
+      background-color: #00A8E8;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 168, 232, 0.25);
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-open-modal:hover {
+      background-color: #0092CA;
+    }
+
+    /* ================= MODAL OVERLAY & RESPONSIVE MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1000;
+      opacity: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-dialog {
+      background-color: #ffffff;
+      width: auto;
+      min-width: 480px;
+      max-width: 90vw;
+      height: auto;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1280px) and (max-width: 1919px) {
+      .modal-dialog {
+        max-width: 1200px;
+      }
+    }
+
+    @media (min-width: 1920px) {
+      .modal-dialog {
+        max-width: 1600px;
+      }
+    }
+
+    @media (max-width: 1279px) {
+      .modal-header {
+        padding: 24px 24px 12px 24px;
+      }
+      .modal-body {
+        padding: 24px 24px 12px 24px;
+      }
+      .modal-footer {
+        padding: 12px 24px 24px 24px;
+      }
+    }
+
+    /* Modal Header */
+    .modal-header {
+      padding: 24px 24px 16px 24px;
+      border-bottom: 1px solid #CBD5E1;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    /* Modal Body */
+    .modal-body {
+      padding: 24px 24px 16px 24px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #1E293B;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .table-outer-container {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .table-outer-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 8px;
+      bottom: 8px;
+      width: 36px;
+      pointer-events: none;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(15, 23, 42, 0.14) 100%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 20;
+    }
+
+    .table-outer-container.has-right-scroll::after {
+      opacity: 1;
+    }
+
+    .table-scroll-wrapper {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: auto;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .table-scroll-wrapper::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .table-scroll-wrapper::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+    .table-scroll-wrapper::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .table-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    .confirm-table {
+      width: 100%;
+      min-width: 960px;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+    }
+
+    .confirm-table thead {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .confirm-table thead th {
+      background-color: #E2E5E9;
+      color: #1E293B;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 14px 16px;
+      white-space: nowrap;
+      box-shadow: inset 0 -1px 0 #CBD5E1;
+    }
+
+    .confirm-table tbody tr.item-row {
+      background-color: #ffffff;
+    }
+
+    .confirm-table tbody tr.item-row.alt-bg {
+      background-color: #F4F5F7;
+    }
+
+    .confirm-table tbody td {
+      padding: 16px 16px 12px;
+      font-size: 14px;
+      color: #1E293B;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .text-muted {
+      color: #64748B;
+      font-size: 13.5px;
+    }
+
+    .text-overdue {
+      color: #475569;
+      font-size: 13.5px;
+    }
+
+    .reason-cell {
+      padding: 4px 16px 18px !important;
+    }
+
+    .reason-flex {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+      position: sticky;
+      left: 16px;
+    }
+
+    .field-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1E293B;
+      white-space: nowrap;
+    }
+
+    .required-star {
+      color: #E11D48;
+      margin-left: 2px;
+    }
+
+    .select-wrapper {
+      position: relative;
+      width: 100%;
+      flex: 1;
+    }
+
+    .form-select {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      color: #1E293B;
+      appearance: none;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-select:focus {
+      border-color: #00A8E8;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #475569;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      color: #1E293B;
+      outline: none;
+      transition: border-color 0.2s;
+      flex: 1;
+    }
+
+    .form-input:focus {
+      border-color: #00A8E8;
+    }
+
+    .modal-footer {
+      padding: 16px 24px 24px 24px;
+      background-color: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-modal {
+      height: 44px;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-cancel {
+      background-color: #4A4A4A;
+      color: #ffffff;
+    }
+
+    .btn-cancel:hover {
+      background-color: #383838;
+    }
+
+    .btn-confirm-delete {
+      background-color: #C80028;
+      color: #ffffff;
+    }
+
+    .btn-confirm-delete:hover {
+      background-color: #A80021;
+    }
+  </style>
+</head>
+<body class="modal-open">
+
+  <div class="demo-wrapper">
+    <button type="button" class="btn-open-modal" id="openModalBtn">เปิดหน้าต่างยืนยันการลบรายการ</button>
+  </div>
+
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">ยืนยันการลบรายการ</h2>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc">
+          กรุณาตรวจสอบข้อมูลในแต่ละรายการให้ถูกต้อง เพื่อป้องกันข้อผิดพลาดที่อาจเกิดขึ้นได้<br>
+          ท่านยืนยันการลบ 3 รายการ นี้ออกจากระบบหรือไม่
+        </p>
+
+        <div class="table-outer-container" id="tableOuterContainer">
+          <div class="table-scroll-wrapper" id="tableScrollWrapper">
+            <table class="confirm-table">
+              <thead>
+                <tr>
+                  <th style="width: 11%;">วันที่มีผล</th>
+                  <th style="width: 14%;">รหัสอ้างอิง</th>
+                  <th style="width: 18%;">ประเภทบริการ</th>
+                  <th style="width: 20%;">จากบัญชี</th>
+                  <th style="width: 23%;">ไปยังบัญชี</th>
+                  <th style="width: 14%; text-align: right;">จำนวนเงิน</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="item-row">
+                  <td>09-10-2026</td>
+                  <td>CB123456789013</td>
+                  <td>
+                    <div>โอนเงินบัญชีตัวเอง KTB</div>
+                    <div class="text-muted">Fund Transfer</div>
+                  </td>
+                  <td>
+                    <div>บจ.ชุมชนเข้มแข็ง พอเพียง<br>(ประเทศไทย)</div>
+                    <div class="text-muted">000-0-00000-0</div>
+                  </td>
+                  <td>
+                    <div>องค์การบริหารส่วนตำบลเขากระทิงแก้ว เพื่อโครงการช่วยเหลือผู้ประสบภัย</div>
+                    <div class="text-muted">000-0-47079-1</div>
+                  </td>
+                  <td style="text-align: right; white-space: nowrap;">990,000,000.00</td>
+                </tr>
+                <tr class="item-row">
+                  <td colspan="6" class="reason-cell">
+                    <div class="reason-flex" style="width: 1112px;">
+                      <div class="field-inline">
+                        <label class="field-label" for="reason1">เหตุผล<span class="required-star">*</span></label>
+                        <div class="select-wrapper">
+                          <select id="reason1" class="form-select reason-select" data-target="detailGroup1">
+                            <option value="wrong_amount" selected="">จำนวนเงินผิด</option>
+                            <option value="wrong_account">เลขที่บัญชีผิด</option>
+                            <option value="duplicate">ทำรายการซ้ำ</option>
+                            <option value="other">อื่นๆ</option>
+                          </select>
+                          <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                          </svg>
+                        </div>
+                      </div>
+
+                      <div class="field-inline" id="detailGroup1" style="display: none;">
+                        <label class="field-label" for="detail1">รายละเอียดเพิ่มเติม<span class="required-star">*</span></label>
+                        <input type="text" id="detail1" class="form-input" placeholder="ระบุรายละเอียดเพิ่มเติม">
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="item-row alt-bg">
+                  <td>
+                    <div>01-10-2026</div>
+                    <div class="text-overdue">(เกินกำหนด)</div>
+                  </td>
+                  <td>CB123456789012</td>
+                  <td>
+                    <div>โอนเงินบัญชีตัวเอง KTB</div>
+                    <div class="text-muted">Fund Transfer</div>
+                  </td>
+                  <td>
+                    <div>กองคลัง<br>เทศบาลนครสมุทรปราการ</div>
+                    <div class="text-muted">000-0-00000-0</div>
+                  </td>
+                  <td>
+                    <div>สมหญิง นามสกุล</div>
+                    <div class="text-muted">000-0-47079-1</div>
+                  </td>
+                  <td style="text-align: right; white-space: nowrap;">590,000,000.00</td>
+                </tr>
+                <tr class="item-row alt-bg">
+                  <td colspan="6" class="reason-cell">
+                    <div class="reason-flex" style="width: 1112px;">
+                      <div class="field-inline">
+                        <label class="field-label" for="reason2">เหตุผล<span class="required-star">*</span></label>
+                        <div class="select-wrapper">
+                          <select id="reason2" class="form-select reason-select" data-target="detailGroup2">
+                            <option value="wrong_amount">จำนวนเงินผิด</option>
+                            <option value="wrong_account">เลขที่บัญชีผิด</option>
+                            <option value="duplicate">ทำรายการซ้ำ</option>
+                            <option value="other" selected="">อื่นๆ</option>
+                          </select>
+                          <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                          </svg>
+                        </div>
+                      </div>
+
+                      <div class="field-inline" id="detailGroup2" style="display: flex;">
+                        <label class="field-label" for="detail2">รายละเอียดเพิ่มเติม<span class="required-star">*</span></label>
+                        <input type="text" id="detail2" class="form-input" value="บัญชีไม่ถูกต้อง" placeholder="ระบุรายละเอียดเพิ่มเติม">
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="item-row">
+                  <td>
+                    <div>02-10-2026</div>
+                    <div class="text-overdue">(เกินกำหนด)</div>
+                  </td>
+                  <td>CB123456789011</td>
+                  <td>
+                    <div>โอนเงินบัญชีตัวเอง KTB</div>
+                    <div class="text-muted">Fund Transfer</div>
+                  </td>
+                  <td>
+                    <div>องค์การบริหารส่วนจังหวัด<br>นครราชสีมา</div>
+                    <div class="text-muted">000-0-00000-0</div>
+                  </td>
+                  <td>
+                    <div>บริษัท กรุงไทยคอมพิวเตอร์เซอร์วิสเซส จำกัด</div>
+                    <div class="text-muted">000-0-47079-1</div>
+                  </td>
+                  <td style="text-align: right; white-space: nowrap;">125,500.00</td>
+                </tr>
+                <tr class="item-row">
+                  <td colspan="6" class="reason-cell">
+                    <div class="reason-flex" style="width: 1112px;">
+                      <div class="field-inline">
+                        <label class="field-label" for="reason3">เหตุผล<span class="required-star">*</span></label>
+                        <div class="select-wrapper">
+                          <select id="reason3" class="form-select reason-select" data-target="detailGroup3">
+                            <option value="wrong_amount">จำนวนเงินผิด</option>
+                            <option value="wrong_account">เลขที่บัญชีผิด</option>
+                            <option value="duplicate" selected="">ทำรายการซ้ำ</option>
+                            <option value="other">อื่นๆ</option>
+                          </select>
+                          <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                          </svg>
+                        </div>
+                      </div>
+
+                      <div class="field-inline" id="detailGroup3" style="display: none;">
+                        <label class="field-label" for="detail3">รายละเอียดเพิ่มเติม<span class="required-star">*</span></label>
+                        <input type="text" id="detail3" class="form-input" placeholder="ระบุรายละเอียดเพิ่มเติม">
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal btn-cancel" id="cancelModalBtn">ยกเลิก</button>
+        <button type="button" class="btn-modal btn-confirm-delete" id="confirmDeleteBtn">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('deleteModal');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+    const openModalBtn = document.getElementById('openModalBtn');
+
+    function syncReasonDetail(select) {
+      const targetId = select.getAttribute('data-target');
+      const detailGroup = document.getElementById(targetId);
+      if (!detailGroup) return;
+      detailGroup.style.display = select.value === 'other' ? 'flex' : 'none';
+    }
+
+    document.querySelectorAll('.reason-select').forEach((select) => {
+      syncReasonDetail(select);
+      select.addEventListener('change', (e) => syncReasonDetail(e.target));
+    });
+
+    cancelModalBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    });
+
+    confirmDeleteBtn.addEventListener('click', () => {
+      const r2 = document.getElementById('reason2').value;
+      const d2 = document.getElementById('detail2').value.trim();
+      if (r2 === 'other' && !d2) {
+        document.getElementById('detail2').focus();
+        return;
+      }
+      alert('ลบรายการเรียบร้อยแล้ว');
+      modal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    });
+
+    const tableOuterContainer = document.getElementById('tableOuterContainer');
+    const tableScrollWrapper = document.getElementById('tableScrollWrapper');
+
+    function updateHorizontalScrollShadow() {
+      if (!tableScrollWrapper || !tableOuterContainer) return;
+      const visibleWidth = tableScrollWrapper.clientWidth - 32;
+      document.querySelectorAll('.reason-flex').forEach((el) => {
+        el.style.width = visibleWidth > 0 ? visibleWidth + 'px' : '100%';
+      });
+      const maxScrollLeft = tableScrollWrapper.scrollWidth - tableScrollWrapper.clientWidth;
+      if (maxScrollLeft > 2 && tableScrollWrapper.scrollLeft < maxScrollLeft - 2) {
+        tableOuterContainer.classList.add('has-right-scroll');
+      } else {
+        tableOuterContainer.classList.remove('has-right-scroll');
+      }
+    }
+
+    tableScrollWrapper.addEventListener('scroll', updateHorizontalScrollShadow);
+    window.addEventListener('resize', updateHorizontalScrollShadow);
+    window.addEventListener('load', updateHorizontalScrollShadow);
+    setTimeout(updateHorizontalScrollShadow, 50);
+
+    if (openModalBtn) {
+      openModalBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        document.body.classList.add('modal-open');
+        setTimeout(updateHorizontalScrollShadow, 50);
+      });
+    }
+  </script>
+
+</body></html>
