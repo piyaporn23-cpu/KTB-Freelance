@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<!-- saved from url=(0127)file:///private/var/folders/52/ztf_fxqd1c3d4pnw6599ds5h0000gn/T/0D7F16EA-AC1F-4143-9F86-7F5B4059334E/terms-acceptance_1-v2.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms Acceptance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./terms-acceptance_files/css2" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #F4F6F9;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .demo-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #F8FAFC;
+    }
+
+    .btn-open-modal {
+      padding: 12px 24px;
+      background-color: #00A8E8;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 168, 232, 0.25);
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-open-modal:hover {
+      background-color: #0092CA;
+    }
+
+    /* ================= MODAL OVERLAY & RESPONSIVE MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1000;
+      opacity: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-dialog {
+      background-color: #ffffff;
+      width: auto;
+      min-width: 480px;
+      max-width: 90vw;
+      height: auto;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1280px) and (max-width: 1919px) {
+      .modal-dialog {
+        max-width: 1200px;
+      }
+    }
+
+    @media (min-width: 1920px) {
+      .modal-dialog {
+        max-width: 1600px;
+      }
+    }
+
+    @media (max-width: 1279px) {
+      .modal-header {
+        padding: 24px 24px 12px 24px;
+      }
+      .modal-body {
+        padding: 24px 24px 12px 24px;
+      }
+      .modal-footer {
+        padding: 12px 24px 24px 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .modal-backdrop {
+        padding: 16px;
+      }
+      .modal-dialog {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .modal-header {
+        padding: 18px 18px 12px 18px;
+      }
+      .modal-body {
+        padding: 16px 18px 12px 18px;
+      }
+      .modal-footer {
+        padding: 16px 18px 20px 18px;
+      }
+      .btn-accept {
+        width: 100%;
+      }
+    }
+
+    /* Modal Header */
+    .modal-header {
+      padding: 24px 24px 16px 24px;
+      border-bottom: 1px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      color: #475569;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-close-modal:hover {
+      background-color: #F1F5F9;
+      color: #1E293B;
+    }
+
+    /* Modal Body */
+    .modal-body {
+      padding: 24px 24px 16px 24px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .terms-scroll-box {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 220px;
+      max-height: 56vh;
+      overflow-y: auto;
+      padding-right: 12px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #1E293B;
+    }
+
+    .terms-scroll-box::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .terms-scroll-box::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+    .terms-scroll-box::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .terms-scroll-box::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    .terms-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .terms-list li {
+      padding-left: 22px;
+      text-indent: -22px;
+    }
+
+    /* Modal Footer */
+    .modal-footer {
+      padding: 16px 24px 24px 24px;
+      background-color: #ffffff;
+      border-top: 1px solid #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #1E293B;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.45;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #00A8E8;
+      border: 1.5px solid #64748B;
+      border-radius: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-accept {
+      min-width: 210px;
+      height: 44px;
+      padding: 0 28px;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      background-color: #B8BCC2;
+      color: #7E848C;
+      cursor: not-allowed;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-accept.enabled {
+      background-color: #00A8E8;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-accept.enabled:hover {
+      background-color: #0092CA;
+    }
+  </style>
+</head>
+<body class="modal-open">
+
+  <div class="demo-wrapper">
+    <button type="button" class="btn-open-modal" id="openModalBtn">เปิดหน้าต่างข้อตกลงและเงื่อนไขการใช้บริการ</button>
+  </div>
+
+  <!-- Terms & Conditions Standalone Modal -->
+  <div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <!-- Header -->
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">ข้อตกลงและเงื่อนไขการใช้บริการ</h2>
+        <button type="button" class="btn-close-modal" id="closeModalBtn" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <div class="terms-scroll-box" id="termsScrollBox">
+          <ol class="terms-list">
+            <li>1. ผู้ใช้งานต้องรักษาชื่อผู้ใช้และรหัสผ่านไว้เป็นความลับ ไม่เปิดเผยให้ผู้อื่นใช้งานแทน</li>
+            <li>2. (ข้อความเงื่อนไขฉบับเต็ม เลื่อนอ่านได้ในกล่องนี้...)</li>
+            <li>3. ผู้ใช้บริการตกลงและยอมรับว่าการทำรายการใดๆ ผ่านระบบ Krungthai Corporate Online โดยใช้รหัสประจำตัวผู้ใช้ (User ID) และรหัสผ่าน (Password) หรือรหัสผ่านใช้ครั้งเดียว (OTP) ของผู้ใช้บริการ ให้ถือว่าเป็นการกระทำของผู้ใช้บริการเองโดยสมบูรณ์ และมีผลผูกพันผู้ใช้บริการทุกประการ</li>
+            <li>4. ธนาคารขอสงวนสิทธิ์ในการเปลี่ยนแปลง แก้ไข หรือเพิ่มเติมข้อตกลงและเงื่อนไขการใช้บริการนี้ได้ตามความเหมาะสม โดยธนาคารจะแจ้งให้ผู้ใช้บริการทราบล่วงหน้าผ่านช่องทางที่ธนาคารกำหนด</li>
+            <li>5. กรณีที่ผู้ใช้บริการพบว่ามีบุคคลอื่นล่วงรู้รหัสผ่าน หรือมีการเข้าใช้งานระบบโดยไม่ได้รับอนุญาต ผู้ใช้บริการต้องดำเนินการเปลี่ยนรหัสผ่านทันที และแจ้งให้ธนาคารทราบทันทีเพื่อระงับการใช้งานชั่วคราว</li>
+            <li>6. ธนาคารไม่รับผิดชอบต่อความเสียหายใดๆ ที่เกิดขึ้นจากการที่ผู้ใช้บริการไม่ปฏิบัติตามข้อกำหนดและเงื่อนไขการใช้บริการ หรือเกิดจากความประมาทเลินเล่อของผู้ใช้บริการเอง</li>
+            <li>7. ข้อมูลและเอกสารอิเล็กทรอนิกส์ที่จัดทำขึ้นผ่านระบบบริการนี้ สามารถใช้เป็นพยานหลักฐานในการพิสูจน์มูลหนี้และการทำธุรกรรมตามกฎหมายว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์</li>
+            <li>8. ผู้ใช้บริการยินยอมให้ธนาคารเก็บรวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลและข้อมูลการทำธุรกรรมตามวัตถุประสงค์ของการให้บริการ และเป็นไปตามนโยบายความเป็นส่วนตัวของธนาคาร</li>
+            <li>9. หากมีข้อสงสัยหรือต้องการความช่วยเหลือในการใช้งานระบบ กรุณาติดต่อ Krungthai Corporate Contact Center โทร. 02-111-9999 ในวันและเวลาทำการ</li>
+            <li>1. ผู้ใช้งานต้องรักษาชื่อผู้ใช้และรหัสผ่านไว้เป็นความลับ ไม่เปิดเผยให้ผู้อื่นใช้งานแทน</li>
+            <li>2. (ข้อความเงื่อนไขฉบับเต็ม เลื่อนอ่านได้ในกล่องนี้...)</li>
+            <li>3. ผู้ใช้บริการตกลงและยอมรับว่าการทำรายการใดๆ ผ่านระบบ Krungthai Corporate Online โดยใช้รหัสประจำตัวผู้ใช้ (User ID) และรหัสผ่าน (Password) หรือรหัสผ่านใช้ครั้งเดียว (OTP) ของผู้ใช้บริการ ให้ถือว่าเป็นการกระทำของผู้ใช้บริการเองโดยสมบูรณ์ และมีผลผูกพันผู้ใช้บริการทุกประการ</li>
+            <li>4. ธนาคารขอสงวนสิทธิ์ในการเปลี่ยนแปลง แก้ไข หรือเพิ่มเติมข้อตกลงและเงื่อนไขการใช้บริการนี้ได้ตามความเหมาะสม โดยธนาคารจะแจ้งให้ผู้ใช้บริการทราบล่วงหน้าผ่านช่องทางที่ธนาคารกำหนด</li>
+            <li>5. กรณีที่ผู้ใช้บริการพบว่ามีบุคคลอื่นล่วงรู้รหัสผ่าน หรือมีการเข้าใช้งานระบบโดยไม่ได้รับอนุญาต ผู้ใช้บริการต้องดำเนินการเปลี่ยนรหัสผ่านทันที และแจ้งให้ธนาคารทราบทันทีเพื่อระงับการใช้งานชั่วคราว</li>
+            <li>6. ธนาคารไม่รับผิดชอบต่อความเสียหายใดๆ ที่เกิดขึ้นจากการที่ผู้ใช้บริการไม่ปฏิบัติตามข้อกำหนดและเงื่อนไขการใช้บริการ หรือเกิดจากความประมาทเลินเล่อของผู้ใช้บริการเอง</li>
+            <li>7. ข้อมูลและเอกสารอิเล็กทรอนิกส์ที่จัดทำขึ้นผ่านระบบบริการนี้ สามารถใช้เป็นพยานหลักฐานในการพิสูจน์มูลหนี้และการทำธุรกรรมตามกฎหมายว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์</li>
+            <li>8. ผู้ใช้บริการยินยอมให้ธนาคารเก็บรวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลและข้อมูลการทำธุรกรรมตามวัตถุประสงค์ของการให้บริการ และเป็นไปตามนโยบายความเป็นส่วนตัวของธนาคาร</li>
+            <li>9. หากมีข้อสงสัยหรือต้องการความช่วยเหลือในการใช้งานระบบ กรุณาติดต่อ Krungthai Corporate Contact Center โทร. 02-111-9999 ในวันและเวลาทำการ</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <label class="checkbox-label" for="acceptTermsCheck">
+          <input type="checkbox" id="acceptTermsCheck">
+          <span>ข้าพเจ้าได้อ่านและยอมรับข้อกำหนดและเงื่อนไขการใช้งาน</span>
+        </label>
+        <button type="button" class="btn-accept" id="acceptBtn" disabled="">ยอมรับและดำเนินการต่อ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('termsModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const acceptTermsCheck = document.getElementById('acceptTermsCheck');
+    const acceptBtn = document.getElementById('acceptBtn');
+
+    // Enable/Disable Accept button based on checkbox state
+    acceptTermsCheck.addEventListener('change', () => {
+      if (acceptTermsCheck.checked) {
+        acceptBtn.disabled = false;
+        acceptBtn.classList.add('enabled');
+      } else {
+        acceptBtn.disabled = true;
+        acceptBtn.classList.remove('enabled');
+      }
+    });
+
+    // Close Modal
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    });
+
+    // Accept action
+    acceptBtn.addEventListener('click', () => {
+      if (!acceptTermsCheck.checked) return;
+      alert('ยอมรับข้อตกลงและเงื่อนไขการใช้บริการเรียบร้อยแล้ว');
+      modal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    });
+
+    // Reopen Modal from demo button
+    if (openModalBtn) {
+      openModalBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        document.body.classList.add('modal-open');
+      });
+    }
+  </script>
+
+
+</body></html>
