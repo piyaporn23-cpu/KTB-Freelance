@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<!-- saved from url=(0117)file:///Users/dollyd/Documents/KTB_Freelance/HTML/KGOV_channel_mormal-user/Landing/channel-quick-access-settings.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standalone Fluid Modal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./standalone-fix-size-modal_files/css2" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #F4F6F9;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .demo-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #F8FAFC;
+    }
+
+    .btn-open-modal {
+      padding: 12px 24px;
+      background-color: #00A8E8;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 168, 232, 0.25);
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-open-modal:hover {
+      background-color: #0092CA;
+    }
+
+    /* ================= MODAL OVERLAY & RESPONSIVE MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1000;
+      opacity: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    /* Tablet, Desktop, Desktop Wide: width: 40vw; height: 80vh; */
+    .modal-dialog {
+      background-color: #ffffff;
+      width: 40vw;
+      min-width: 480px;
+      max-width: 90vw;
+      height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1280px) and (max-width: 1919px) {
+      .modal-dialog {
+        max-width: 1200px;
+      }
+    }
+
+    @media (min-width: 1920px) {
+      .modal-dialog {
+        max-width: 1600px;
+      }
+    }
+
+    @media (max-width: 1279px) {
+      .modal-header {
+        padding: 24px 24px 12px 24px;
+      }
+      .modal-body {
+        padding: 24px 24px 12px 24px;
+      }
+      .modal-footer {
+        padding: 12px 24px 24px 24px;
+      }
+    }
+
+    /* Mobile: padding: 16px, border-radius: 10px, height: 100% */
+    @media (max-width: 767px) {
+      .modal-backdrop {
+        padding: 16px;
+      }
+      .modal-dialog {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 90vh;
+        border-radius: 10px;
+      }
+      .modal-header {
+        padding: 18px 18px 12px 18px;
+      }
+      .modal-body {
+        padding: 16px 18px 12px 18px;
+      }
+      .modal-footer {
+        padding: 14px 18px 18px 18px;
+        gap: 12px;
+      }
+    }
+
+    /* Modal Header */
+    .modal-header {
+      padding: 24px 24px 16px 24px;
+      border-bottom: 1px solid #CBD5E1;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    /* Modal Body */
+    .modal-body {
+      padding: 24px 24px 16px 24px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Search Input */
+    .search-box-wrap {
+      position: relative;
+      width: 100%;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748B;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 40px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      color: #1E293B;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: #94A3B8;
+    }
+
+    .search-input:focus {
+      border-color: #00A8E8;
+      box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.12);
+    }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #94A3B8;
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      padding: 2px 6px;
+    }
+
+    .btn-clear-search:hover {
+      color: #475569;
+    }
+
+    /* Scrollable Accordion Container */
+    .menu-scroll-wrapper {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .menu-scroll-wrapper::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .menu-scroll-wrapper::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+    .menu-scroll-wrapper::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .menu-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Accordion Category */
+    .menu-category {
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .menu-category:last-child {
+      border-bottom: none;
+    }
+
+    .category-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: background-color 0.15s;
+    }
+
+    .category-header:hover {
+      background-color: #F8FAFC;
+    }
+
+    .category-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background-color: #00A8E8;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .category-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1E293B;
+      white-space: nowrap;
+    }
+
+    .category-chevron {
+      color: #00A8E8;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .menu-category.collapsed .category-chevron {
+      transform: rotate(180deg);
+    }
+
+    .category-items {
+      padding: 6px 8px 16px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    .menu-category.collapsed .category-items {
+      display: none;
+    }
+
+    /* Custom Checkbox Item */
+    .menu-checkbox-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #1E293B;
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    .menu-checkbox-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #475569;
+      border-radius: 3px;
+      background-color: #ffffff;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .menu-checkbox-item input[type="checkbox"]:checked {
+      background-color: #00A8E8;
+      border-color: #00A8E8;
+    }
+
+    .menu-checkbox-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1.5px;
+      width: 5px;
+      height: 10px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .menu-checkbox-item:hover input[type="checkbox"]:not(:checked) {
+      border-color: #00A8E8;
+    }
+
+    .empty-search-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: #64748B;
+      font-size: 14px;
+      display: none;
+    }
+
+    /* Modal Footer */
+    .modal-footer {
+      padding: 16px 24px 24px 24px;
+      background-color: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-modal {
+      height: 44px;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-cancel {
+      background-color: #4A4A4A;
+      color: #ffffff;
+    }
+
+    .btn-cancel:hover {
+      background-color: #383838;
+    }
+
+    .btn-save {
+      background-color: #B8BCC2;
+      color: #7E848C;
+      cursor: not-allowed;
+    }
+
+    .btn-save.enabled {
+      background-color: #00A8E8;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-save.enabled:hover {
+      background-color: #0092CA;
+    }
+  </style>
+</head>
+<body class="modal-open">
+
+  <div class="demo-wrapper">
+    <button type="button" class="btn-open-modal" id="openModalBtn">เปิดหน้าต่างจัดการเมนูใช้งานบ่อย</button>
+  </div>
+
+  <div class="modal-backdrop" id="quickAccessModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <!-- Header -->
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">จัดการเมนูใช้งานบ่อย</h2>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <!-- Search Input -->
+        <div class="search-box-wrap">
+          <span class="search-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input type="text" id="menuSearchInput" class="search-input" placeholder="ค้นหาเมนู" autocomplete="off">
+          <button type="button" id="clearSearchBtn" class="btn-clear-search" aria-label="ล้างคำค้นหา">×</button>
+        </div>
+
+        <!-- Scrollable Menu Categories -->
+        <div class="menu-scroll-wrapper" id="menuScrollWrapper">
+          <!-- Category 1: Account Information -->
+          <div class="menu-category" data-category="account-info">
+            <button type="button" class="category-header" aria-expanded="true">
+              <div class="category-left">
+                <span class="category-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"></path>
+                    <path d="M4 6v12c0 1.1.9 2 2 2h14v-4"></path>
+                    <path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z"></path>
+                  </svg>
+                </span>
+                <span class="category-title">Account Information (<span class="selected-count">2</span>)</span>
+              </div>
+              <svg class="category-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+            <div class="category-items">
+              <label class="menu-checkbox-item">
+                <input type="checkbox" name="quickMenu" value="account_summary" checked="">
+                <span>Account Summary</span>
+              </label>
+              <label class="menu-checkbox-item">
+                <input type="checkbox" name="quickMenu" value="e_statement" checked="">
+                <span>e-Statement</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Category 2: Fund Transfer -->
+          <div class="menu-category" data-category="fund-transfer">
+            <button type="button" class="category-header" aria-expanded="true">
+              <div class="category-left">
+                <span class="category-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                  </svg>
+                </span>
+                <span class="category-title">Fund Transfer (<span class="selected-count">1</span>)</span>
+              </div>
+              <svg class="category-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+            <div class="category-items">
+              <label class="menu-checkbox-item">
+                <input type="checkbox" name="quickMenu" value="transfer" checked="">
+                <span>Transfer</span>
+              </label>
+              <label class="menu-checkbox-item">
+                <input type="checkbox" name="quickMenu" value="tracking_transfer">
+                <span>Tracking Transfer</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Category 3: Bill Payment -->
+          <div class="menu-category" data-category="bill-payment">
+            <button type="button" class="category-header" aria-expanded="true">
+              <div class="category-left">
+                <span class="category-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                    <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                    <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                    <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                    <path d="M14.5 10.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 1.8 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2"></path>
+                  </svg>
+                </span>
+                <span class="category-title">Bill Payment (<span class="selected-count">1</span>)</span>
+              </div>
+              <svg class="category-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+            <div class="category-items">
+              <label class="menu-checkbox-item">
+                <input type="checkbox" name="quickMenu" value="bill_pay" checked="">
+                <span>Pay Bill</span>
+              </label>
+              <label class="menu-checkbox-item">
+                <input type="checkbox" name="quickMenu" value="tracking_bill_payment">
+                <span>Tracking Bill Payment</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Category 4: Bulk Payment -->
+          <div class="menu-category" data-category="bulk-payment">
+            <button type="button" class="category-header" aria-expanded="true">
+              <div class="category-left">
+                <span class="category-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                    <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                    <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                    <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                    <path d="M14.5 10.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 1.8 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2"></path>
+                  </svg>
+                </span>
+                <span class="category-title">Bulk Payment (<span class="selected-count">1</span>)</span>
+              </div>
+              <svg class="category-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+            <div class="category-items">
+              <label class="menu-checkbox-item">
+                <input type="checkbox" name="quickMenu" value="bulk_upload" checked="">
+                <span>Upload File</span>
+              </label>
+              <label class="menu-checkbox-item">
+                <input type="checkbox" name="quickMenu" value="tracking_bulk_payment">
+                <span>Tracking Bulk Payment</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="empty-search-state" id="emptySearchState">ไม่พบเมนูที่ค้นหา</div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn-modal btn-cancel" id="cancelModalBtn">ยกเลิก</button>
+        <button type="button" class="btn-modal btn-save" id="saveModalBtn" disabled="">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('quickAccessModal');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const saveModalBtn = document.getElementById('saveModalBtn');
+    const searchInput = document.getElementById('menuSearchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const emptySearchState = document.getElementById('emptySearchState');
+    const categories = document.querySelectorAll('.menu-category');
+    const allCheckboxes = document.querySelectorAll('input[name="quickMenu"]');
+
+    // Store initial checked state to enable Save button only when changed
+    const initialState = Array.from(allCheckboxes).map(cb => cb.checked);
+
+    function updateCountsAndDirtyState() {
+      categories.forEach(cat => {
+        const checkedCount = cat.querySelectorAll('input[name="quickMenu"]:checked').length;
+        const badge = cat.querySelector('.selected-count');
+        if (badge) badge.textContent = checkedCount;
+      });
+
+      const isDirty = Array.from(allCheckboxes).some((cb, idx) => cb.checked !== initialState[idx]);
+      if (isDirty) {
+        saveModalBtn.disabled = false;
+        saveModalBtn.classList.add('enabled');
+      } else {
+        saveModalBtn.disabled = true;
+        saveModalBtn.classList.remove('enabled');
+      }
+    }
+
+    // Accordion toggle
+    categories.forEach(cat => {
+      const header = cat.querySelector('.category-header');
+      header.addEventListener('click', () => {
+        const isCollapsed = cat.classList.toggle('collapsed');
+        header.setAttribute('aria-expanded', String(!isCollapsed));
+      });
+    });
+
+    // Checkbox change listener
+    allCheckboxes.forEach(cb => {
+      cb.addEventListener('change', updateCountsAndDirtyState);
+    });
+
+    // Search filter
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLowerCase();
+      clearSearchBtn.style.display = query ? 'block' : 'none';
+
+      let totalVisibleItems = 0;
+
+      categories.forEach(cat => {
+        const catTitle = cat.querySelector('.category-title').textContent.toLowerCase();
+        const items = cat.querySelectorAll('.menu-checkbox-item');
+        let visibleInCat = 0;
+
+        items.forEach(item => {
+          const text = item.textContent.trim().toLowerCase();
+          if (!query || text.includes(query) || catTitle.includes(query)) {
+            item.style.display = 'inline-flex';
+            visibleInCat++;
+            totalVisibleItems++;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+
+        if (visibleInCat > 0) {
+          cat.style.display = 'block';
+          if (query) {
+            cat.classList.remove('collapsed');
+            cat.querySelector('.category-header').setAttribute('aria-expanded', 'true');
+          }
+        } else {
+          cat.style.display = 'none';
+        }
+      });
+
+      emptySearchState.style.display = totalVisibleItems === 0 ? 'block' : 'none';
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input'));
+      searchInput.focus();
+    });
+
+    // Cancel & reset
+    cancelModalBtn.addEventListener('click', () => {
+      allCheckboxes.forEach((cb, idx) => {
+        cb.checked = initialState[idx];
+      });
+      updateCountsAndDirtyState();
+      modal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    });
+
+    // Save action
+    saveModalBtn.addEventListener('click', () => {
+      if (saveModalBtn.disabled) return;
+      allCheckboxes.forEach((cb, idx) => {
+        initialState[idx] = cb.checked;
+      });
+      updateCountsAndDirtyState();
+      alert('บันทึกการตั้งค่าเมนูใช้งานบ่อยเรียบร้อยแล้ว');
+      modal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    });
+
+    // Reopen Modal
+    if (openModalBtn) {
+      openModalBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        document.body.classList.add('modal-open');
+      });
+    }
+  </script>
+
+
+</body></html>
